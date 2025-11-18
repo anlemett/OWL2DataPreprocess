@@ -6,10 +6,9 @@ import sys
 
 import pandas as pd
 
-DATA_DIR = os.path.join("..", "..")
-DATA_DIR = os.path.join(DATA_DIR, "Data")
+DATA_DIR = os.path.join("..", "Data")
 INPUT_DIR = os.path.join(DATA_DIR, "EyeTracking0_orig")
-CH_DIR = os.path.join(DATA_DIR, "CH1")
+CH_DIR = os.path.join(DATA_DIR, "CH0_orig")
 OUTPUT_DIR = os.path.join(DATA_DIR, "EyeTracking1")
 
 metrics_list = ['Saccade', 'Fixation', 'Blink',
@@ -23,7 +22,7 @@ metrics_list = ['Saccade', 'Fixation', 'Blink',
 quality_field_list = ['RightPupilDiameterQ', 'LeftPupilDiameterQ',
                       'PupilDiameterQ',
                       'RightEyelidOpeningQ', 'LeftEyelidOpeningQ',
-                      'EyelidOpeningQ', 'HeadRoatationQ']
+                      'EyelidOpeningQ', 'HeadRotationQ']
 
 # for testing:
 #metrics_list = ['Fixation', 'LeftPupilDiameter']
@@ -157,10 +156,10 @@ for runs in atcos:
                                                 axis=1)
 
         et_df['LeftBlinkClosingSpeed'] = et_df.apply(lambda row: checkQuality(row['LeftEyelidOpeningQ'],
-                                                                              row['LeftBlinkSpeedAmplitude']),
+                                                                              row['LeftBlinkClosingSpeed']),
                                                 axis=1)
         et_df['LeftBlinkOpeningSpeed'] = et_df.apply(lambda row: checkQuality(row['LeftEyelidOpeningQ'],
-                                                                              row['LeftBlinkSpeedAmplitude']),
+                                                                              row['LeftBlinkOpeningSpeed']),
                                                 axis=1)
         et_df['RightBlinkClosingAmplitude'] = et_df.apply(lambda row: checkQuality(row['RightEyelidOpeningQ'],
                                                                                    row['RightBlinkClosingAmplitude']),
@@ -169,19 +168,19 @@ for runs in atcos:
                                                                                    row['RightBlinkOpeningAmplitude']),
                                                 axis=1)
 
-        et_df['LeftBlinkClosingSpeed'] = et_df.apply(lambda row: checkQuality(row['RightEyelidOpeningQ'],
-                                                                              row['RightBlinkSpeedAmplitude']),
+        et_df['RightBlinkClosingSpeed'] = et_df.apply(lambda row: checkQuality(row['RightEyelidOpeningQ'],
+                                                                              row['RightBlinkClosingSpeed']),
                                                 axis=1)
-        et_df['LeftBlinkOpeningSpeed'] = et_df.apply(lambda row: checkQuality(row['RightEyelidOpeningQ'],
-                                                                              row['RightBlinkSpeedAmplitude']),
+        et_df['RightBlinkOpeningSpeed'] = et_df.apply(lambda row: checkQuality(row['RightEyelidOpeningQ'],
+                                                                              row['RightBlinkOpeningSpeed']),
                                                 axis=1)
-        et_df['HeadHeading'] = et_df.apply(lambda row: checkQuality(row['HeadRoatationQ'],
+        et_df['HeadHeading'] = et_df.apply(lambda row: checkQuality(row['HeadRotationQ'],
                                                                     row['HeadHeading']),
                                                 axis=1)
-        et_df['HeadPitch'] = et_df.apply(lambda row: checkQuality(row['HeadRoatationQ'],
+        et_df['HeadPitch'] = et_df.apply(lambda row: checkQuality(row['HeadRotationQ'],
                                                                     row['HeadPitch']),
                                                 axis=1)
-        et_df['HeadRoll'] = et_df.apply(lambda row: checkQuality(row['HeadRoatationQ'],
+        et_df['HeadRoll'] = et_df.apply(lambda row: checkQuality(row['HeadRotationQ'],
                                                                     row['HeadRoll']),
                                                 axis=1)
         columns = ['UnixTimestamp'] + metrics_list

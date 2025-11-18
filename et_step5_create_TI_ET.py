@@ -9,8 +9,7 @@ import statistics
 import sys
 #from sklearn import preprocessing
 
-DATA_DIR = os.path.join("..", "..")
-DATA_DIR = os.path.join(DATA_DIR, "Data")
+DATA_DIR = os.path.join("..", "Data")
 ET_DIR = os.path.join(DATA_DIR, "EyeTracking4")
 CH_DIR = os.path.join(DATA_DIR, "CH0_orig")
 OUTPUT_DIR = os.path.join(DATA_DIR, "EyeTracking5")

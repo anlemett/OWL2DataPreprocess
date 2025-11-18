@@ -4,8 +4,7 @@ warnings.filterwarnings('ignore')
 import os
 import pandas as pd
 
-DATA_DIR = os.path.join("..", "..")
-DATA_DIR = os.path.join(DATA_DIR, "Data")
+DATA_DIR = os.path.join("..", "Data")
 CH_DIR = os.path.join(DATA_DIR, "CH0_orig")
 OUTPUT_DIR = os.path.join(DATA_DIR, "MLInput")
 

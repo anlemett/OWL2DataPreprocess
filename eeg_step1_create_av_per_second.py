@@ -8,8 +8,7 @@ import pandas as pd
 import numpy as np
 from statistics import mean 
 
-DATA_DIR = os.path.join("..", "..")
-DATA_DIR = os.path.join(DATA_DIR, "Data")
+DATA_DIR = os.path.join("..", "Data")
 INPUT_DIR = os.path.join(DATA_DIR, "EEG0_orig")
 OUTPUT_DIR = os.path.join(DATA_DIR, "EEG1")
 

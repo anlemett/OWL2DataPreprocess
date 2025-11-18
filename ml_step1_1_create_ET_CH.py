@@ -5,8 +5,7 @@ import os
 import pandas as pd
 import numpy as np
 
-DATA_DIR = os.path.join("..", "..")
-DATA_DIR = os.path.join(DATA_DIR, "Data")
+DATA_DIR = os.path.join("..", "Data")
 ET_DIR = os.path.join(DATA_DIR, "EyeTracking5")
 ML_DIR = os.path.join(DATA_DIR, "MLInput")
 
@@ -56,6 +55,7 @@ def get_TS_np(features):
     print("Reading CH data")
     full_filename = os.path.join(ML_DIR, "ML_CH.csv")
     ch_df = pd.read_csv(full_filename, sep=' ')
+    new_ch_df = pd.DataFrame(columns=['ATCO', 'run', 'score'])
     
     dim1_idx = 0
 
@@ -118,12 +118,20 @@ def get_TS_np(features):
             TS_np = np.append(TS_np, run_TS_np, axis=0)
             all_scores.extend(run_scores)
 
-    return (TS_np, all_scores)
+            new_run_ch_df = pd.DataFrame({
+                'ATCO': [atco_num] * len(run_scores),
+                'run': [run] * len(run_scores),
+                'score': run_scores
+                })
 
-(TS_np, scores) = get_TS_np(features)
+            new_ch_df = pd.concat([new_ch_df, new_run_ch_df], ignore_index=True)
+
+    return (TS_np, new_ch_df)
+
+(TS_np, new_ch_df) = get_TS_np(features)
 
 print(TS_np.shape) # (667, 45000, 38)
-print(len(scores))
+#print(len(scores))
 
 # Reshape the 3D array to 2D
 TS_np_reshaped = TS_np.reshape(TS_np.shape[0], -1)
@@ -131,6 +139,14 @@ TS_np_reshaped = TS_np.reshape(TS_np.shape[0], -1)
 full_filename = os.path.join(ML_DIR, "ML_ET_CH__ET.csv")
 np.savetxt(full_filename, TS_np_reshaped, delimiter=" ")
 
-# Save scores to a CSV file
-full_filename = os.path.join(ML_DIR, "ML_ET_CH__CH.csv")
-np.savetxt(full_filename, np.asarray(scores) , fmt='%i', delimiter=" ")
+print("TS_np_reshaped saved")
+
+# Save ATCO + scores to a CSV file
+full_filename = os.path.join(ML_DIR, "ML_ET_CH__ATCO_CH.csv")
+new_ch_df.to_csv(full_filename, sep =" ", header=True, index=False)
+
+print("new_ch_df saved")
+
+## Save scores to a CSV file
+#full_filename = os.path.join(ML_DIR, "ML_ET_CH__CH.csv")
+#np.savetxt(full_filename, np.asarray(scores) , fmt='%i', delimiter=" ")

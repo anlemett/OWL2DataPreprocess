@@ -5,8 +5,7 @@ import os
 
 import pandas as pd
 
-DATA_DIR = os.path.join("..", "..")
-DATA_DIR = os.path.join(DATA_DIR, "Data")
+DATA_DIR = os.path.join("..", "Data")
 INPUT_DIR = os.path.join(DATA_DIR, "EyeTracking2")
 OUTPUT_DIR = os.path.join(DATA_DIR, "EyeTracking3")
 

@@ -9,8 +9,7 @@ import math
 from statistics import mean, median
 #import sys
 
-DATA_DIR = os.path.join("..", "..")
-DATA_DIR = os.path.join(DATA_DIR, "Data")
+DATA_DIR = os.path.join("..", "Data")
 EEG_DIR = os.path.join(DATA_DIR, "EEG1")
 CH_DIR = os.path.join(DATA_DIR, "CH0_orig")
 OUTPUT_DIR = os.path.join(DATA_DIR, "EEG2")

@@ -8,8 +8,7 @@ import math
 
 #import sys
 
-DATA_DIR = os.path.join("..", "..")
-DATA_DIR = os.path.join(DATA_DIR, "Data")
+DATA_DIR = os.path.join("..", "Data")
 ET_DIR = os.path.join(DATA_DIR, "EyeTracking5")
 EEG_DIR = os.path.join(DATA_DIR, "EEG2")
 ML_DIR = os.path.join(DATA_DIR, "MLInput")
